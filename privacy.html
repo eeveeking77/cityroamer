@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>City Roamer — Privacy Policy / 隐私政策</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #141b27;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px 64px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      main {
+        max-width: 740px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+      }
+      h2 {
+        margin-top: 28px;
+        margin-bottom: 10px;
+        font-size: 1.15rem;
+        color: var(--accent);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .lang-switch button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .lang-switch button.active {
+        background: var(--accent);
+        color: #08101c;
+        font-weight: 600;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+      }
+      [data-lang='zh'] {
+        display: none;
+      }
+      body.zh [data-lang='en'] {
+        display: none;
+      }
+      body.zh [data-lang='zh'] {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>City Roamer</h1>
+          <div class="muted" data-lang="en">Privacy Policy · Last updated: December 2026</div>
+          <div class="muted" data-lang="zh">隐私政策 · 最后更新：2026 年 12 月</div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="btn-en" class="active" type="button" onclick="setLang('en')">English</button>
+          <button id="btn-zh" type="button" onclick="setLang('zh')">中文</button>
+        </div>
+      </header>
+
+      <article class="card" data-lang="en">
+        <p>
+          City Roamer is built to be <strong>local-first</strong>. Your personal map, photo locations, and recorded
+          walks belong to you and stay on your device by default.
+        </p>
+
+        <h2>1. Photo Library Metadata</h2>
+        <ul>
+          <li>
+            When you grant photo access, City Roamer reads only the <strong>location coordinates (GPS EXIF)</strong>
+            and <strong>capture time</strong> of your photos on your device to light up neighborhoods, countries, and
+            states you have visited.
+          </li>
+          <li>
+            <strong>Your photos are never uploaded</strong> to any server. Thumbnails are displayed locally on your
+            phone only.
+          </li>
+          <li>
+            City Roamer never modifies or deletes your photo library, and never requests access to videos or audio.
+          </li>
+        </ul>
+
+        <h2>2. Location &amp; Walk Recording</h2>
+        <ul>
+          <li>
+            Your location is used to show where you are on the map, find nearby public restrooms, and plan walking
+            routes.
+          </li>
+          <li>
+            Recording starts when you open the app, unless you turn off
+            <strong>Settings → Record when I open the app</strong>, or when you start a walk. While it is on, Explorer
+            Map keeps recording GPS points with your screen locked (via iOS location background mode or an Android
+            foreground service notification) so the streets you walk light up. It pauses by itself when you stay in one
+            place, goes on when you walk again, and ends whenever you tap End.
+          </li>
+          <li>Recorded GPS tracks are stored locally in an on-device SQLite database and are never uploaded.</li>
+        </ul>
+
+        <h2>3. Fog of World Import</h2>
+        <ul>
+          <li>
+            If you choose to import Fog of World files, they are parsed and stored locally on your phone so your map
+            can draw your past traces. They are never uploaded.
+          </li>
+        </ul>
+
+        <h2>4. Optional Cloud Backup</h2>
+        <ul>
+          <li>Cloud backup is <strong>off by default</strong>.</li>
+          <li>
+            If you explicitly turn on cloud backup (when available in your build), City Roamer creates an anonymous
+            account and backs up only derived, rounded visit summaries (rounded to ~11 meters) to Supabase. Photos,
+            raw GPS tracks, Fog of World files, starred neighborhoods, and avoided areas are never backed up.
+          </li>
+        </ul>
+
+        <h2>5. Third-Party Services</h2>
+        <ul>
+          <li>
+            <strong>Mapbox:</strong> Used to render map tiles and compute walking street routes. Mapbox receives requests for
+            the part of the map you look at and, when the app cannot draw a route by itself, the coordinates of points
+            along that walk. Its map software also sends Mapbox anonymous location and usage data; you can turn this
+            off with the <strong>ⓘ</strong> button on the map. See
+            <a href="https://www.mapbox.com/legal/privacy" target="_blank" rel="noopener">Mapbox Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>Public Open Data APIs (e.g. NYC Open Data):</strong> Read-only requests to fetch public park events
+            and farmers markets. No personal data is sent.
+          </li>
+          <li>
+            <strong>GitHub:</strong> City data you choose to download (e.g. Boston, London) comes from GitHub, which
+            sees your IP address, as any website does. Your location and photos are not sent.
+          </li>
+          <li>
+            <strong>External Links (Google Maps, Wikipedia, venue websites):</strong> Opened only when you tap them.
+          </li>
+        </ul>
+
+        <h2>6. Deleting Your Data</h2>
+        <p>
+          You can delete all app data at any time in <strong>Settings → Delete all my data</strong>. This permanently
+          deletes your imported photo metadata, recorded and imported walks, Fog of World imports, preferences, and any optional
+          cloud backup without touching your phone's photo library.
+        </p>
+        <p>
+          <strong>Settings → Save a backup</strong> makes a file with your walks, choices and photo locations (no pictures). It
+          goes only where you choose to save or send it, and deleting your data in the app does not delete that file.
+        </p>
+
+        <h2>7. Contact</h2>
+        <p>
+          Questions or privacy requests? Contact us at
+          <!-- TODO: Replace with your real support email before publishing -->
+          <a href="mailto:cityroamer.support@gmail.com">cityroamer.support@gmail.com</a>.
+        </p>
+        <p class="muted"><a href="./support.html">Support &amp; FAQ</a></p>
+      </article>
+
+      <article class="card" data-lang="zh">
+        <p>
+          City Roamer 采用<strong>本地优先（Local-First）</strong>设计。你的个人地图、照片位置和散步轨迹默认全部保存在你的手机本地。
+        </p>
+
+        <h2>1. 相册元数据</h2>
+        <ul>
+          <li>
+            在你授权访问照片后，City Roamer 仅在手机本地读取照片的<strong>拍摄位置（GPS EXIF）</strong>和<strong>拍摄时间</strong>，用来点亮你去过的街区、国家和州。
+          </li>
+          <li><strong>你的照片永远不会上传</strong>到任何服务器，缩略图仅在手机本地显示。</li>
+          <li>本应用不会修改或删除你的相册照片，也不会申请视频或音频权限。</li>
+        </ul>
+
+        <h2>2. 定位与散步记录</h2>
+        <ul>
+          <li>你的位置用于在地图上显示当前所在点、查找附近公厕，以及规划步行路线。</li>
+          <li>
+            打开 app 时会自动开始记录（可在<strong>设置 → 打开 app 就开始记录</strong>里关闭），你也可以自己开始一次散步。记录时，锁屏后仍会继续记录 GPS 点位（通过 iOS 后台定位模式或 Android 前台服务通知），以点亮你走过的街道。停在一处较久会自动暂停，走起来后继续；你可以随时点“结束”。
+          </li>
+          <li>录制的 GPS 轨迹仅保存在手机本地 SQLite 数据库中，不会上传。</li>
+        </ul>
+
+        <h2>3. Fog of World 导入</h2>
+        <ul>
+          <li>
+            如果你选择导入 Fog of World 同步文件，文件仅在手机本地解析和保存，用于绘制历史足迹，永远不会上传。
+          </li>
+        </ul>
+
+        <h2>4. 可选云备份</h2>
+        <ul>
+          <li>云备份<strong>默认关闭</strong>。</li>
+          <li>
+            仅当你手动开启云备份（且当前版本启用了云端配置）时，应用会通过匿名账号将去敏后的到访摘要（坐标精度约 11 米）备份到 Supabase。照片、原始 GPS 轨迹、Fog of World 文件、收藏街区和“不想去”区域永远不会上传。
+          </li>
+        </ul>
+
+        <h2>5. 第三方服务</h2>
+        <ul>
+          <li>
+            <strong>Mapbox：</strong>用于加载地图瓦片与计算推荐路线的街道步行导航。Mapbox 会收到你正在看的地图范围；当应用自己画不出路线时，还会收到这条路线的途经点坐标。它的地图组件也会向 Mapbox 发送匿名的位置和使用数据，你可以点地图上的 <strong>ⓘ</strong> 按钮关闭。详见
+            <a href="https://www.mapbox.com/legal/privacy" target="_blank" rel="noopener">Mapbox 隐私政策</a>。
+          </li>
+          <li>
+            <strong>城市开放数据接口（如 NYC Open Data）：</strong>仅用于只读拉取公开公园活动和农夫市集信息，不发送任何个人数据。
+          </li>
+          <li>
+            <strong>GitHub：</strong>你选择下载的城市数据（如波士顿、伦敦）来自 GitHub。和访问任何网站一样，它会看到你的 IP 地址，但不会收到你的位置或照片。
+          </li>
+          <li>
+            <strong>外部链接（Google Maps、Wikipedia、商家官网）：</strong>仅在你主动点击时在系统浏览器或对应应用中打开。
+          </li>
+        </ul>
+
+        <h2>6. 删除你的数据</h2>
+        <p>
+          你可以随时在应用内进入 <strong>设置 → 删除我的所有数据</strong>，永久清除本地导入的照片坐标、录制和导入的散步、Fog of World 数据、偏好设置以及（如曾开启的）云端备份。此操作不会影响你手机相册里的任何照片。
+        </p>
+        <p>
+          <strong>设置 → 导出备份</strong> 会生成一个文件，包含你的散步、选择和照片位置（不含照片）。它只会去你选择保存或发送的地方；在应用内删除数据不会删除这个文件。
+        </p>
+
+        <h2>7. 联系我们</h2>
+        <p>
+          如有任何隐私相关问题或请求，请联系：
+          <!-- TODO: 发布前请替换为你的真实支持邮箱 -->
+          <a href="mailto:cityroamer.support@gmail.com">cityroamer.support@gmail.com</a>。
+        </p>
+        <p class="muted"><a href="./support.html">帮助与常见问题</a></p>
+      </article>
+    </main>
+
+    <script>
+      function setLang(lang) {
+        document.body.classList.toggle('zh', lang === 'zh');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      }
+      if ((navigator.language || '').toLowerCase().startsWith('zh')) setLang('zh');
+    </script>
+  </body>
+</html>

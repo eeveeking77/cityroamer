@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>City Roamer — Support / 帮助支持</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #141b27;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px 64px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      main {
+        max-width: 740px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+      }
+      h2 {
+        margin-top: 24px;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+        color: var(--accent);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .lang-switch button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .lang-switch button.active {
+        background: var(--accent);
+        color: #08101c;
+        font-weight: 600;
+      }
+      a {
+        color: var(--accent);
+      }
+      [data-lang='zh'] {
+        display: none;
+      }
+      body.zh [data-lang='en'] {
+        display: none;
+      }
+      body.zh [data-lang='zh'] {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>City Roamer</h1>
+          <div class="muted" data-lang="en">Support &amp; Frequently Asked Questions</div>
+          <div class="muted" data-lang="zh">帮助支持与常见问题</div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="btn-en" class="active" type="button" onclick="setLang('en')">English</button>
+          <button id="btn-zh" type="button" onclick="setLang('zh')">中文</button>
+        </div>
+      </header>
+
+      <article class="card" data-lang="en">
+        <h2>Which cities support walk recommendations?</h2>
+        <p>
+          Your personal map lights up countries worldwide and US states everywhere you have photos or traces. Detailed
+          neighborhood lighting and personalized city-walk recommendations currently support
+          <strong>New York City</strong> and the <strong>San Francisco Bay Area</strong>. <strong>Boston</strong> and
+          <strong>London</strong> can be downloaded in the app.
+        </p>
+
+        <h2>Do my photos leave my phone?</h2>
+        <p>
+          No. City Roamer scans photo GPS coordinates and dates entirely on your device. Photos are never uploaded.
+        </p>
+
+        <h2>How do I stop or disable automatic walk recording?</h2>
+        <p>
+          Tap the glowing footsteps button on the map, then choose to pause or end the walk. To turn off automatic
+          recording on launch, open <strong>Passport → Settings → Record when I open the app</strong>.
+        </p>
+
+        <h2>How do I import Fog of World data?</h2>
+        <p>
+          Open <strong>Passport → Settings → Fog of World</strong> and choose either the files from your Fog of World
+          <code>Sync</code> folder or a zip archive of it.
+        </p>
+
+        <h2>How do I delete all my data?</h2>
+        <p>
+          Open <strong>Passport → Settings → Delete all my data</strong>. Your phone's photo library is never affected.
+        </p>
+
+        <h2>Need help or want to share feedback?</h2>
+        <p>
+          Email us at
+          <!-- TODO: Replace with your real support email before publishing -->
+          <a href="mailto:cityroamer.support@gmail.com">cityroamer.support@gmail.com</a>.
+        </p>
+        <p class="muted"><a href="./privacy.html">Privacy Policy</a></p>
+      </article>
+
+      <article class="card" data-lang="zh">
+        <h2>目前支持哪些城市的散步推荐？</h2>
+        <p>
+          你的个人地图支持点亮全球国家和美国各州。精细街区点亮和个性化 City Walk 路线推荐目前支持<strong>纽约市（NYC）</strong>与<strong>旧金山湾区（San Francisco Bay Area）</strong>，<strong>波士顿</strong>和<strong>伦敦</strong>可以在 app 里下载。
+        </p>
+
+        <h2>我的照片会被上传吗？</h2>
+        <p>不会。City Roamer 只在你的手机本地读取照片的 GPS 坐标和拍摄时间，照片永远不会离开你的手机。</p>
+
+        <h2>如何停止或关闭自动记录散步？</h2>
+        <p>
+          点击地图上亮起的脚印按钮，再选择暂停或结束。如需关闭打开 App 自动开始记录，请进入 <strong>护照页 → 右上角设置 → 打开 app 就开始记录</strong>关闭开关。
+        </p>
+
+        <h2>如何导入 Fog of World 数据？</h2>
+        <p>
+          进入 <strong>护照页 → 设置 → Fog of World</strong>，选择 Fog of World <code>Sync</code> 文件夹中的文件或其 zip 压缩包即可。
+        </p>
+
+        <h2>如何删除所有数据？</h2>
+        <p>
+          进入 <strong>护照页 → 设置 → 删除我的所有数据</strong>，不会影响手机相册中的任何照片。
+        </p>
+
+        <h2>联系支持或反馈建议</h2>
+        <p>
+          请发邮件至：
+          <!-- TODO: 发布前请替换为你的真实支持邮箱 -->
+          <a href="mailto:cityroamer.support@gmail.com">cityroamer.support@gmail.com</a>。
+        </p>
+        <p class="muted"><a href="./privacy.html">查看隐私政策</a></p>
+      </article>
+    </main>
+
+    <script>
+      function setLang(lang) {
+        document.body.classList.toggle('zh', lang === 'zh');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      }
+      if ((navigator.language || '').toLowerCase().startsWith('zh')) setLang('zh');
+    </script>
+  </body>
+</html>
